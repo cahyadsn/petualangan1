@@ -79,3 +79,19 @@ Skrip juga melaporkan node akhiran yang masih punya pilihan, node biasa yang tid
 Petunjuk yang diberikan tetapi tidak dipakai di `require` atau `hideIf` mana pun ditampilkan sebagai peringatan. Peringatan tidak mengubah kode keluar. Bila ada masalah, setiap baris masalah dicetak dan skrip keluar dengan kode 1.
 
 Untuk mengubah cerita, cukup sunting `js/story.js`. Untuk mengubah tampilan, sunting `css/style.css`.
+
+## Changelog
+
+### 2026-12-21 — Cerita Sela & 5 Akhiran Baru (`f10dd78`)
+- Menambahkan 4 halaman cerita sela yang bercabang dari `m4` (`sela_masjid`, `sela_pasar`, `sela_empu`, `sela_benteng`).
+- Menambahkan 5 akhiran baru (`e_ulama`, `e_empu`, `e_opak`, `e_kurir`, `e_babad`) sehingga total menjadi 49 node dan 16 akhiran.
+- Menjaga tiap halaman cerita baru tetap 3 paragraf (785–968 karakter) sesuai latar sejarah Mataram Islam tahun 1643.
+
+### 2026-12-21 — Perbaikan Bug, Modal Sejarah & Ilustrasi Latar (`f1ab605`)
+- Memperbaiki kompatibilitas `globalThis`, `return` prematur pada validasi `textByWibawa`, dan dukungan `BigInt` pada bitmask petunjuk di `tools/check-story.js`.
+- Menambahkan dukungan array pada `hideIf` di `js/app.js`.
+- Menambahkan tombol dan modal **Fakta & Istilah** (`index.html`, `js/app.js`, `css/style.css`) yang memuat fakta sejarah Kutha Karta 1643, daftar istilah cerita, dan tautan referensi.
+- Menambahkan gambar ilustrasi latar belakang (`img/backdrop.jpg`) pada `.backdrop` di `css/style.css` dan menampilkannya di `README.md`.
+
+### 2026-12-21 — Rilis Awal (`f08199f`)
+- Inisialisasi repositori dengan 40 node cerita, 11 akhiran, 13 petunjuk, dan pemeriksa graf `tools/check-story.js`.
