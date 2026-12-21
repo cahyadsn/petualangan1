@@ -1,5 +1,7 @@
 # Kanjeng Kyai Joko Piturun
 
+![Ilustrasi Keraton Karta malam hari](img/backdrop.jpg)
+
 Cerita pilih sendiri petualanganmu (choose your own adventure) dalam bahasa Indonesia.
 Latar: Kutha Karta, Mataram Islam, tahun 1643. Keris pusaka pewaris takhta hilang, dan kamu harus menemukannya.
 

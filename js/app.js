@@ -31,7 +31,9 @@ const dom = {
   modal: document.getElementById("modal"),
   modalClose: document.getElementById("modal-close"),
   modalSub: document.getElementById("modal-sub"),
-  endingList: document.getElementById("ending-list")
+  endingList: document.getElementById("ending-list"),
+  modalInfo: document.getElementById("modal-info"),
+  modalInfoClose: document.getElementById("modal-info-close")
 };
 
 /* ---------------- penyimpanan ---------------- */
@@ -161,7 +163,7 @@ function newlyOpened(choice) {
 }
 
 function isChoiceVisible(choice) {
-  if (choice.hideIf && hasClue(choice.hideIf)) return false;
+  if (choice.hideIf && [].concat(choice.hideIf).some(hasClue)) return false;
   if (!meetsRequirement(choice.require)) return false;
   if (typeof choice.minWibawa === "number" && state.wibawa < choice.minWibawa) return false;
   if (typeof choice.maxWibawa === "number" && state.wibawa > choice.maxWibawa) return false;
@@ -362,29 +364,37 @@ function openEndings() {
   });
   dom.endingList.replaceChildren(...items);
 
-  modalOpener = document.activeElement;
-  dom.modal.hidden = false;
-  dom.modalClose.focus();
+  openModal(dom.modal, dom.modalClose);
 }
 
-function closeEndings() {
-  if (dom.modal.hidden) return;
-  dom.modal.hidden = true;
+function openInfo() {
+  openModal(dom.modalInfo, dom.modalInfoClose);
+}
+
+function openModal(modalEl, closeBtn) {
+  modalOpener = document.activeElement;
+  modalEl.hidden = false;
+  closeBtn.focus();
+}
+
+function closeModal(modalEl) {
+  if (modalEl.hidden) return;
+  modalEl.hidden = true;
 
   const target = modalOpener && modalOpener.isConnected ? modalOpener : null;
   modalOpener = null;
   if (target) target.focus();
 }
 
-// Tab dan Shift+Tab berputar di dalam modal selama modal terbuka.
-function trapFocus(event) {
-  const items = Array.from(dom.modal.querySelectorAll(FOCUSABLE));
+// Tab dan Shift+Tab berputar di dalam modal yang sedang terbuka.
+function trapFocus(event, modalEl) {
+  const items = Array.from(modalEl.querySelectorAll(FOCUSABLE));
   if (!items.length) return;
 
   const first = items[0];
   const last = items[items.length - 1];
   const active = document.activeElement;
-  const inside = dom.modal.contains(active);
+  const inside = modalEl.contains(active);
 
   if (event.shiftKey && (!inside || active === first)) {
     event.preventDefault();
@@ -402,19 +412,24 @@ dom.continueBtn.addEventListener("click", continueGame);
 ["btn-endings", "btn-endings-top"].forEach((id) => {
   document.getElementById(id).addEventListener("click", openEndings);
 });
+document.getElementById("btn-info-top").addEventListener("click", openInfo);
 document.getElementById("btn-restart").addEventListener("click", restart);
 document.getElementById("btn-title").addEventListener("click", goTitle);
-dom.modalClose.addEventListener("click", closeEndings);
-dom.modal.addEventListener("click", (event) => {
-  if (event.target === dom.modal) closeEndings();
+dom.modalClose.addEventListener("click", () => closeModal(dom.modal));
+dom.modalInfoClose.addEventListener("click", () => closeModal(dom.modalInfo));
+[dom.modal, dom.modalInfo].forEach((modalEl) => {
+  modalEl.addEventListener("click", (event) => {
+    if (event.target === modalEl) closeModal(modalEl);
+  });
 });
 document.addEventListener("keydown", (event) => {
-  if (dom.modal.hidden) return;
+  const activeModal = !dom.modal.hidden ? dom.modal : (!dom.modalInfo.hidden ? dom.modalInfo : null);
+  if (!activeModal) return;
   if (event.key === "Escape") {
-    closeEndings();
+    closeModal(activeModal);
     return;
   }
-  if (event.key === "Tab") trapFocus(event);
+  if (event.key === "Tab") trapFocus(event, activeModal);
 });
 
 refreshTitle();

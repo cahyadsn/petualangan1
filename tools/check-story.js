@@ -14,7 +14,7 @@ const source = fs.readFileSync(file, "utf8");
 
 // story.js memakai `const`, jadi ambil isinya dari konteks vm.
 const context = vm.createContext({ console });
-vm.runInContext(source + "\n;globalThis.__STORY = STORY;\nglobalThis.__CLUES = CLUES;", context, {
+vm.runInContext(source + "\n;this.__STORY = STORY;\nthis.__CLUES = CLUES;", context, {
   filename: file
 });
 
@@ -90,7 +90,7 @@ for (const id of nodeIds) {
   if (node.textByWibawa === undefined) continue;
   if (!Array.isArray(node.textByWibawa)) {
     add("teks-wibawa-tidak-valid", `node "${id}": textByWibawa harus berupa array`);
-    return;
+    continue;
   }
   node.textByWibawa.forEach((entry, i) => {
     if (!entry || !Number.isInteger(entry.min) || entry.min < 1) {
@@ -105,17 +105,17 @@ for (const id of nodeIds) {
 /* 5. setiap pilihan bersyarat petunjuk atau Wibawa bisa benar-benar terbuka */
 // Telusuri keadaan (node, himpunan petunjuk, Wibawa) yang mungkin dicapai.
 // Petunjuk disimpan sebagai bit, satu bit per id di CLUES.
-const WIBAWA_VALUES = MAX_WIBAWA + 1;
+const WIBAWA_VALUES = BigInt(MAX_WIBAWA + 1);
 const bitOf = {};
 Object.keys(CLUES).forEach((id, i) => {
-  bitOf[id] = 1 << i;
+  bitOf[id] = 1n << BigInt(i);
 });
-const clueMask = (value) => list(value).reduce((mask, id) => mask | (bitOf[id] || 0), 0);
+const clueMask = (value) => list(value).reduce((mask, id) => mask | (bitOf[id] || 0n), 0n);
 
 // Pilihan hanya bisa diambil bila syaratnya terpenuhi dan tidak disembunyikan.
 function canTake(choice, mask, wibawa) {
   if (list(choice.require).some((id) => !(mask & bitOf[id]))) return false;
-  if (choice.hideIf && (mask & bitOf[choice.hideIf])) return false;
+  if (list(choice.hideIf).some((id) => (mask & bitOf[id]))) return false;
   if (typeof choice.minWibawa === "number" && wibawa < choice.minWibawa) return false;
   if (typeof choice.maxWibawa === "number" && wibawa > choice.maxWibawa) return false;
   return true;
@@ -126,7 +126,7 @@ const nextWibawa = (choice, wibawa) => {
   return Math.max(0, Math.min(MAX_WIBAWA, wibawa + delta));
 };
 
-// Keadaan disimpan sebagai satu angka: mask * WIBAWA_VALUES + wibawa.
+// Keadaan disimpan sebagai satu angka BigInt: mask * WIBAWA_VALUES + BigInt(wibawa).
 const reached = new Map(); // nodeId -> Set keadaan
 const stateQueue = [];
 function mark(id, key) {
@@ -137,8 +137,8 @@ function mark(id, key) {
   return true;
 }
 if (start && STORY.nodes[start]) {
-  mark(start, 0);
-  stateQueue.push([start, 0, 0]);
+  mark(start, 0n);
+  stateQueue.push([start, 0n, 0]);
 }
 while (stateQueue.length) {
   const [id, mask, wibawa] = stateQueue.shift();
@@ -146,7 +146,7 @@ while (stateQueue.length) {
     if (!choice.to || !STORY.nodes[choice.to] || !canTake(choice, mask, wibawa)) continue;
     const nextMask = mask | clueMask(choice.clue);
     const nextW = nextWibawa(choice, wibawa);
-    const key = nextMask * WIBAWA_VALUES + nextW;
+    const key = nextMask * WIBAWA_VALUES + BigInt(nextW);
     if (mark(choice.to, key)) stateQueue.push([choice.to, nextMask, nextW]);
   }
 }
@@ -162,8 +162,8 @@ for (const id of nodeIds) {
     const minW = hasMin ? choice.minWibawa : 0;
     const maxW = hasMax ? choice.maxWibawa : MAX_WIBAWA;
     const stateList = Array.from(states).map((key) => ({
-      mask: Math.floor(key / WIBAWA_VALUES),
-      wibawa: key % WIBAWA_VALUES
+      mask: key / WIBAWA_VALUES,
+      wibawa: Number(key % WIBAWA_VALUES)
     }));
     const clueOk = !need || stateList.some((s) => (s.mask & need) === need);
     const minOk = !hasMin || stateList.some((s) => s.wibawa >= minW);

@@ -19,7 +19,10 @@
     <span class="brand-mark" aria-hidden="true">&#10022;</span>
     <span class="brand-text">Kraton Karta &middot; 1643</span>
   </div>
-  <button class="ghost-btn" id="btn-endings-top" type="button">Koleksi Akhiran</button>
+  <div class="head-actions">
+    <button class="ghost-btn" id="btn-info-top" type="button">Fakta &amp; Istilah</button>
+    <button class="ghost-btn" id="btn-endings-top" type="button">Koleksi Akhiran</button>
+  </div>
 </header>
 
 <main id="app">
@@ -104,6 +107,48 @@
     <h2 id="modal-title">Koleksi Akhiran</h2>
     <p class="modal-sub" id="modal-sub"></p>
     <ul class="ending-list" id="ending-list"></ul>
+  </div>
+</div>
+
+<!-- ============ MODAL INFO ============ -->
+<div class="modal" id="modal-info" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-info-title">
+    <button class="modal-close" id="modal-info-close" type="button" aria-label="Tutup">&times;</button>
+    <h2 id="modal-info-title">Fakta Sejarah, Istilah &amp; Referensi</h2>
+    <p class="modal-sub">Latar sejarah fiksi ini berpijak pada Kesultanan Mataram Islam abad ke-17.</p>
+
+    <div class="info-section">
+      <h3>Fakta Sejarah (Kutha Karta, 1643)</h3>
+      <ul class="info-list">
+        <li><strong>Kutha Karta (Keraton Karta):</strong> Ibu kota Kesultanan Mataram Islam yang dibangun oleh Sultan Agung Hanyakrakusuma (memerintah 1613–1645), terletak di selatan Kotagede (wilayah Bantul, Yogyakarta sekarang). Setelah Sultan Agung wafat, pusat pemerintahan dipindahkan ke Plered oleh putranya, Amangkurat I.</li>
+        <li><strong>Pusaka &amp; Keris:</strong> Dalam tradisi Mataram, keris pusaka bukan sekadar senjata, melainkan lambang legitimasi takhta, kewibawaan raja, dan ikatan spiritual antara penguasa dan rakyatnya.</li>
+        <li><strong>Juru Kunci &amp; Abdi Dalem:</strong> Pengurus dan penjaga bangunan suci, gedong pusaka, serta tata upacara kraton yang bekerja berdasarkan pengabdian dan tata krama ketat.</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h3>Daftar Istilah dalam Cerita</h3>
+      <dl class="glossary-list">
+        <div><dt>Pusaka</dt><dd>Benda bertuah atau warisan leluhur (seperti keris) yang dijaga di gedong khusus kraton.</dd></div>
+        <div><dt>Wibawa</dt><dd>Kewibawaan dan rasa hormat yang diperoleh tokoh dari sikap, ketegasan, serta bukti yang dikumpulkan.</dd></div>
+        <div><dt>Abdi Dalem</dt><dd>Pelayan atau pegawai kraton yang mengabdi kepada sultan dan tata adat istana.</dd></div>
+        <div><dt>Juru Kunci</dt><dd>Petugas yang memegang amanah menjaga ruang pusaka, gerbang, atau tempat keramat.</dd></div>
+        <div><dt>Bangsal</dt><dd>Bangunan atau balai terbuka di lingkungan kraton untuk pertemuan, penjagaan, atau upacara.</dd></div>
+        <div><dt>Bedug</dt><dd>Gendang besar penanda waktu salat dan pergantian jaga malam di masjid atau kraton.</dd></div>
+        <div><dt>Dupa Melati</dt><dd>Kemenyan atau setanggi beraroma melati yang dibakar dalam ritual penjagaan pusaka.</dd></div>
+      </dl>
+    </div>
+
+    <div class="info-section">
+      <h3>Daftar Referensi</h3>
+      <ul class="ref-list">
+        <li><a href="https://id.wikipedia.org/wiki/Kesultanan_Mataram" target="_blank" rel="noopener noreferrer">Kesultanan Mataram — Wikipedia bahasa Indonesia</a></li>
+        <li><a href="https://id.wikipedia.org/wiki/Keraton_Karta" target="_blank" rel="noopener noreferrer">Keraton Karta — Wikipedia bahasa Indonesia</a></li>
+        <li><a href="https://id.wikipedia.org/wiki/Sultan_Agung_dari_Mataram" target="_blank" rel="noopener noreferrer">Sultan Agung Hanyakrakusuma — Wikipedia bahasa Indonesia</a></li>
+        <li><a href="https://id.wikipedia.org/wiki/Keris" target="_blank" rel="noopener noreferrer">Keris (Pusaka Nusantara) — Wikipedia bahasa Indonesia</a></li>
+        <li><a href="https://id.wikipedia.org/wiki/Babad_Tanah_Jawi" target="_blank" rel="noopener noreferrer">Babad Tanah Jawi — Wikipedia bahasa Indonesia</a></li>
+      </ul>
+    </div>
   </div>
 </div>
 
