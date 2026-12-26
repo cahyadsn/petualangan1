@@ -19,10 +19,7 @@
     <span class="brand-mark" aria-hidden="true">&#10022;</span>
     <span class="brand-text">Kraton Karta &middot; 1643</span>
   </div>
-  <div class="head-actions">
-    <button class="ghost-btn" id="btn-info-top" type="button">Fakta &amp; Istilah</button>
-    <button class="ghost-btn" id="btn-endings-top" type="button">Koleksi Akhiran</button>
-  </div>
+  <button class="ghost-btn" id="btn-endings-top" type="button">Koleksi Akhiran</button>
 </header>
 
 <main id="app">
@@ -52,12 +49,17 @@
 
       <p class="eyebrow">Cerita pilih sendiri petualanganmu</p>
       <h1 class="title">Kanjeng Kyai<br><em>Joko Piturun</em></h1>
-      <p class="subtitle">Keris pewaris takhta Mataram hilang dalam satu malam.<br>Satu juru kunci muda harus menemukannya sebelum subuh kelima.</p>
+      <div class="subtitle">
+        <p>Hujan turun di atas Karta, dan Kanjeng Kyai Joko Piturun lenyap dari peti yang masih terkunci. Pintu bangsal baru saja kau putar kuncinya sendiri.</p>
+        <p>Ki Darma terbaring di lantai, tangannya menggenggam kunci peti yang utuh. Lima hari lagi keris itu diserahkan kepada putra mahkota. Bila kabar ini bocor, kraton bisa pecah.</p>
+        <p>Seorang abdi dalem termuda, satu malam panjang, dan orang-orang yang tersenyum terlalu ramah. Salah satu dari mereka berbohong. Temukan keris itu sebelum subuh kelima, atau namamu yang akan disebut sebagai pencurinya.</p>
+      </div>
 
       <div class="title-actions">
         <button class="btn btn-primary" id="btn-start" type="button">Mulai Petualangan</button>
         <button class="btn" id="btn-continue" type="button" hidden>Lanjutkan Cerita</button>
         <button class="btn btn-quiet" id="btn-endings" type="button">Koleksi Akhiran</button>
+        <button class="btn btn-quiet" id="btn-code-title" type="button">Kode Simpan</button>
       </div>
       <p class="fineprint">Fiksi sejarah. Latar: Kutha Karta, Mataram Islam, tahun 1643.</p>
     </div>
@@ -90,6 +92,7 @@
         <div class="panel-actions">
           <button class="ghost-btn" id="btn-restart" type="button">Mulai ulang</button>
           <button class="ghost-btn" id="btn-title" type="button">Layar judul</button>
+          <button class="ghost-btn" id="btn-code-game" type="button">Kode simpan</button>
         </div>
       </aside>
     </div>
@@ -110,45 +113,33 @@
   </div>
 </div>
 
-<!-- ============ MODAL INFO ============ -->
-<div class="modal" id="modal-info" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-info-title">
-    <button class="modal-close" id="modal-info-close" type="button" aria-label="Tutup">&times;</button>
-    <h2 id="modal-info-title">Fakta Sejarah, Istilah &amp; Referensi</h2>
-    <p class="modal-sub">Latar sejarah fiksi ini berpijak pada Kesultanan Mataram Islam abad ke-17.</p>
-
-    <div class="info-section">
-      <h3>Fakta Sejarah (Kutha Karta, 1643)</h3>
-      <ul class="info-list">
-        <li><strong>Kutha Karta (Keraton Karta):</strong> Ibu kota Kesultanan Mataram Islam yang dibangun oleh Sultan Agung Hanyakrakusuma (memerintah 1613–1645), terletak di selatan Kotagede (wilayah Bantul, Yogyakarta sekarang). Setelah Sultan Agung wafat, pusat pemerintahan dipindahkan ke Plered oleh putranya, Amangkurat I.</li>
-        <li><strong>Pusaka &amp; Keris:</strong> Dalam tradisi Mataram, keris pusaka bukan sekadar senjata, melainkan lambang legitimasi takhta, kewibawaan raja, dan ikatan spiritual antara penguasa dan rakyatnya.</li>
-        <li><strong>Juru Kunci &amp; Abdi Dalem:</strong> Pengurus dan penjaga bangunan suci, gedong pusaka, serta tata upacara kraton yang bekerja berdasarkan pengabdian dan tata krama ketat.</li>
-      </ul>
+<!-- ============ MODAL KODE SIMPAN ============ -->
+<div class="modal" id="code-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="code-title">
+    <button class="modal-close" id="code-close" type="button" aria-label="Tutup">&times;</button>
+    <h2 id="code-title">Kode Simpan</h2>
+    <p class="modal-sub">Salin kode untuk memindahkan simpanan cerita dan koleksi akhiran ke peramban lain. Tempel kode dari peramban lain, lalu pilih Muat kode.</p>
+    <label class="field-label" for="code-field">Kode simpan</label>
+    <textarea class="code-field" id="code-field" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="code-actions">
+      <button class="btn btn-primary" id="btn-copy-code" type="button">Salin kode</button>
+      <button class="btn" id="btn-load-code" type="button">Muat kode</button>
     </div>
+    <p class="code-status" id="code-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
-    <div class="info-section">
-      <h3>Daftar Istilah dalam Cerita</h3>
-      <dl class="glossary-list">
-        <div><dt>Pusaka</dt><dd>Benda bertuah atau warisan leluhur (seperti keris) yang dijaga di gedong khusus kraton.</dd></div>
-        <div><dt>Wibawa</dt><dd>Kewibawaan dan rasa hormat yang diperoleh tokoh dari sikap, ketegasan, serta bukti yang dikumpulkan.</dd></div>
-        <div><dt>Abdi Dalem</dt><dd>Pelayan atau pegawai kraton yang mengabdi kepada sultan dan tata adat istana.</dd></div>
-        <div><dt>Juru Kunci</dt><dd>Petugas yang memegang amanah menjaga ruang pusaka, gerbang, atau tempat keramat.</dd></div>
-        <div><dt>Bangsal</dt><dd>Bangunan atau balai terbuka di lingkungan kraton untuk pertemuan, penjagaan, atau upacara.</dd></div>
-        <div><dt>Bedug</dt><dd>Gendang besar penanda waktu salat dan pergantian jaga malam di masjid atau kraton.</dd></div>
-        <div><dt>Dupa Melati</dt><dd>Kemenyan atau setanggi beraroma melati yang dibakar dalam ritual penjagaan pusaka.</dd></div>
-      </dl>
+<!-- ============ MODAL RINGKASAN PERJALANAN ============ -->
+<div class="modal" id="summary-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <button class="modal-close" id="summary-close" type="button" aria-label="Tutup">&times;</button>
+    <h2 id="summary-title">Ringkasan Perjalanan</h2>
+    <p class="modal-sub" id="summary-sub"></p>
+    <div id="summary-body"></div>
+    <div class="code-actions">
+      <button class="btn btn-primary" id="btn-copy-summary" type="button">Salin ringkasan</button>
     </div>
-
-    <div class="info-section">
-      <h3>Daftar Referensi</h3>
-      <ul class="ref-list">
-        <li><a href="https://id.wikipedia.org/wiki/Kesultanan_Mataram" target="_blank" rel="noopener noreferrer">Kesultanan Mataram — Wikipedia bahasa Indonesia</a></li>
-        <li><a href="https://id.wikipedia.org/wiki/Keraton_Karta" target="_blank" rel="noopener noreferrer">Keraton Karta — Wikipedia bahasa Indonesia</a></li>
-        <li><a href="https://id.wikipedia.org/wiki/Sultan_Agung_dari_Mataram" target="_blank" rel="noopener noreferrer">Sultan Agung Hanyakrakusuma — Wikipedia bahasa Indonesia</a></li>
-        <li><a href="https://id.wikipedia.org/wiki/Keris" target="_blank" rel="noopener noreferrer">Keris (Pusaka Nusantara) — Wikipedia bahasa Indonesia</a></li>
-        <li><a href="https://id.wikipedia.org/wiki/Babad_Tanah_Jawi" target="_blank" rel="noopener noreferrer">Babad Tanah Jawi — Wikipedia bahasa Indonesia</a></li>
-      </ul>
-    </div>
+    <p class="code-status" id="summary-status" role="status" aria-live="polite"></p>
   </div>
 </div>
 

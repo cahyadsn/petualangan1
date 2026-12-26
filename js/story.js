@@ -4,8 +4,8 @@
    `wibawa` (+/-), `hideIf` (sembunyikan setelah punya clue),
    `require` (butuh satu/lebih clue), `minWibawa` (butuh Wibawa minimal),
    `maxWibawa` (butuh Wibawa maksimal), `hint` (teks kecil), `danger`. Node akhiran bisa punya `textByWibawa`
-   (kalimat tambahan bila Wibawa mencapai batas `min`) dan `endingHint` (petunjuk samar di koleksi akhiran
-   selama akhiran itu belum ditemukan).
+   (kalimat tambahan bila Wibawa mencapai batas `min`), dan `ending.hint`
+   (petunjuk cara mencapainya, tampil selama akhiran belum terbuka).
    ========================================================== */
 
 const CLUES = {
@@ -298,21 +298,6 @@ const STORY = {
           to: "c1",
           require: ["surat", "sabuk"],
           hint: "Sabuk bersulam burung merak itu milik juru tulis"
-        },
-        {
-          label: "Singgah sejenak ke serambi Masjid Agung Karta",
-          to: "sela_masjid",
-          hint: "Para ulama dan abdi dalem sepuh berkumpul sebelum subuh"
-        },
-        {
-          label: "Telusuri keramaian fajar di Pasar Karta",
-          to: "sela_pasar",
-          hint: "Pedagang Kotagede dan pesisir utara mulai berdatangan"
-        },
-        {
-          label: "Periksa kandang kuda dan Gerbang Selatan",
-          to: "sela_benteng",
-          hint: "Prajurit berkuda sedang menyiapkan iring-iringan utusan"
         },
         {
           label: "Kembali ke paseban dan menghadap Sultan",
@@ -747,8 +732,7 @@ const STORY = {
     e_baik: {
       chapter: "Akhir",
       title: "Pusaka Kembali, Nama Tercatat",
-      ending: { kind: "baik" },
-      endingHint: "Bawa bukti tentang Kanjeng Patih ke paseban, lalu tuntut hukuman yang keras.",
+      ending: { kind: "baik", hint: "Tuduh Kanjeng Patih dengan surat Kompeni, atau serahkan keris asli lalu sebut namanya, lalu tuntut hukuman." },
       textByWibawa: [
         {
           min: 3,
@@ -766,8 +750,7 @@ const STORY = {
     e_ampun: {
       chapter: "Akhir",
       title: "Belas Kasih di Paseban",
-      ending: { kind: "campuran" },
-      endingHint: "Bongkar kesalahan Kanjeng Patih, lalu tawarkan jalan ampun kepadanya.",
+      ending: { kind: "campuran", hint: "Tuduh Kanjeng Patih dengan surat Kompeni, lalu minta Sultan memberinya kesempatan menebus kesalahan." },
       text: [
         "Sultan mendengar permintaanmu. Ia lama diam, lalu berkata bahwa kerajaan yang besar harus bisa memaafkan — tetapi tidak boleh lupa.",
         "Kanjeng Patih Wiragati mengaku di depan rakyat dan menyerahkan semua surat Kompeni. Keris itu kembali tiga hari kemudian, diantar sendiri oleh orang Semarang yang tidak berani menatap siapa pun.",
@@ -779,8 +762,7 @@ const STORY = {
     e_arya: {
       chapter: "Akhir",
       title: "Sorjan yang Basah",
-      ending: { kind: "campuran" },
-      endingHint: "Cari bukti biru di pendopo Pangeran Arya, lalu sebut namanya di paseban.",
+      ending: { kind: "campuran", hint: "Periksa pendopo Pangeran Arya, lalu tunjuk dia di paseban." },
       text: [
         "Abdi Pangeran Arya tidak sempat bicara panjang. Pagi berikutnya ia ditemukan tewas di sel, dengan luka yang tidak dibuat oleh penjaga kraton.",
         "Keris itu tidak pernah ditemukan. Warangka kosong di rumah abdi itu dibawa ke paseban dan diperlihatkan kepada rakyat sebagai bukti, lalu disimpan di bangsal sebagai tanda tanya.",
@@ -792,8 +774,7 @@ const STORY = {
     e_bendara: {
       chapter: "Akhir",
       title: "Keris untuk Pewaris",
-      ending: { kind: "baik" },
-      endingHint: "Bawa keris asli ke paseban, atau buka rahasia Bendara dengan Wibawa 2.",
+      ending: { kind: "baik", hint: "Bawa keris asli ke paseban, lalu minta pemeriksaan dilakukan dengan tenang." },
       text: [
         "Putra mahkota menyerahkan keris yang sejak tadi disembunyikan di balik kelambu paseban. Kanjeng Kyai Joko Piturun kembali ke tangan yang berhak.",
         "Sultan Agung tidak marah. Ia justru tersenyum tipis, lalu berkata bahwa kerajaan akan selamat bila pewarisnya berani berbuat salah untuk kebenaran — dan berani mengakuinya di depan orang banyak.",
@@ -805,8 +786,7 @@ const STORY = {
     e_lindung: {
       chapter: "Akhir",
       title: "Rahasia Tiga Orang",
-      ending: { kind: "campuran" },
-      endingHint: "Temukan kebenaran tentang Bendara, lalu pilih diam untuk melindunginya.",
+      ending: { kind: "campuran", hint: "Simpan bisikan Ki Darma dan kata Kyai Pametri, kumpulkan Wibawa 2, lalu diam di paseban." },
       text: [
         "Kamu tidak berkata apa-apa. Bendara menatapmu lama, lalu menunduk sedikit — tanda terima kasih yang tidak boleh dilihat siapa pun.",
         "Malam itu, Kanjeng Kyai Joko Piturun kembali ke petinya tanpa upacara, tanpa kabar, tanpa nama. Hanya tiga orang yang tahu: Sultan, pewarisnya, dan seorang juru kunci muda.",
@@ -818,8 +798,7 @@ const STORY = {
     e_gunung: {
       chapter: "Akhir",
       title: "Keris di Kaki Merapi",
-      ending: { kind: "campuran" },
-      endingHint: "Sampai ke peti di lereng Merapi, lalu biarkan keris itu tinggal di sana.",
+      ending: { kind: "campuran", hint: "Susul Kyai Pametri, minta ia membawa ke peti, lalu biarkan keris tinggal di gunung." },
       text: [
         "Kamu turun dari gunung tanpa keris. Kyai Pametri tetap di lereng, membakar dupa melati setiap malam, menjaga sesuatu yang tidak lagi milik siapa pun.",
         "Di kraton, kau melaporkan bahwa keris itu hilang di tangan orang tak dikenal. Sultan memerintahkan pencarian besar. Pencarian itu tidak pernah menemukan apa pun.",
@@ -831,8 +810,7 @@ const STORY = {
     e_bad: {
       chapter: "Akhir",
       title: "Nama yang Dihapus",
-      ending: { kind: "buruk" },
-      endingHint: "Di paseban, kamu bisa memilih menanggung kesalahan itu sendiri.",
+      ending: { kind: "buruk", hint: "Di paseban, diam dan tanggung kesalahan itu sendiri." },
       text: [
         "“Akulah yang lalai,” katamu. Ruangan menjadi sunyi, lalu Sultan berdiri dan meninggalkan paseban tanpa sepatah kata.",
         "Mereka tidak menghukummu dengan pedang. Mereka mengirimmu ke Ambon, ke pos dagang kecil di tepi laut, untuk mencatat beras dan cengkeh sampai kau tua.",
@@ -844,8 +822,7 @@ const STORY = {
     e_palsu: {
       chapter: "Akhir",
       title: "Pusaka Palsu",
-      ending: { kind: "campuran" },
-      endingHint: "Di lereng Merapi ada keris lain di rak altar. Bawa keris itu, bukan yang asli.",
+      ending: { kind: "campuran", hint: "Di peti Kyai Pametri, ambil keris lain sebagai pengganti, lalu serahkan kepada Sultan." },
       text: [
         "Keris itu diterima Sultan dengan dua tangan, lalu disandang putra mahkota di depan rakyat. Tak seorang pun memeriksa kain putihnya lebih dekat.",
         "Kau menerima gelar dan tugas menjaga bangsal pusaka. Setiap malam kau menghitung langkah di lorong, takut ada yang membuka peti jati dan mencium bau cendana yang salah.",
@@ -857,8 +834,7 @@ const STORY = {
     e_juru: {
       chapter: "Akhir",
       title: "Sumpah Juru Kunci",
-      ending: { kind: "baik" },
-      endingHint: "Bongkar Kanjeng Patih dengan surat, lalu minta ia diadili dan kamu kembali ke bangsal.",
+      ending: { kind: "baik", hint: "Tuduh Kanjeng Patih dengan surat Kompeni, lalu minta izin kembali ke bangsal." },
       text: [
         "Sultan mendengar permintaanmu. Ia lama menatapmu, lalu berkata dengan suara pelan bahwa gelar bisa diberikan kapan saja, tetapi orang yang mau menjaga bangsal tanpa gelar tidak mudah dicari.",
         "Kanjeng Patih Wiragati diadili di pendopo tertutup, tanpa sorak rakyat. Surat-surat Kompeni dibuka satu per satu. Keris itu ditemukan di gudang pantai tiga hari kemudian dan dibawa pulang tanpa iring-iringan.",
@@ -870,8 +846,7 @@ const STORY = {
     e_duta: {
       chapter: "Akhir",
       title: "Duta Semarang",
-      ending: { kind: "campuran" },
-      endingHint: "Bawa keris asli dan surat Kompeni ke paseban. Tamu Semarang menunggu di ujung ruangan.",
+      ending: { kind: "campuran", hint: "Bawa keris asli dan surat Kompeni, lalu serahkan keris kepada tamu Semarang." },
       text: [
         "Kamu tidak menyebut siapa yang menyerahkan keris. Kamu hanya berkata bahwa pusaka itu kini di tangan Kompeni, dan bahwa kraton akan mendapat perlindungan sebagai gantinya. Sultan mendengarkan tanpa mengubah wajah.",
         "Tiga hari kemudian sebuah perahu berlayar dari pantai utara membawa barang yang dibungkus kain putih. Upacara penyerahan pusaka kepada putra mahkota ditunda tanpa penjelasan.",
@@ -883,172 +858,12 @@ const STORY = {
     e_kudeta: {
       chapter: "Akhir",
       title: "Kudeta Paseban",
-      ending: { kind: "buruk" },
-      endingHint: "Tuduh Kanjeng Patih tanpa bukti saat Wibawa-mu masih rendah, paling tinggi 1.",
+      ending: { kind: "buruk", hint: "Di paseban, tunjuk Kanjeng Patih tanpa bukti saat Wibawa 1 atau kurang." },
       text: [
         "Malam itu pintu-pintu paseban ditutup dari dalam. Kanjeng Patih Wiragati tidak perlu membantah tuduhanmu; ia hanya perlu membiarkan orang melihat bahwa Sultan tidak lagi bisa menenangkan ruangannya sendiri.",
         "Tiga hari kemudian Patih memerintah Karta sebagai wali putra mahkota. Bendara dikirim ke tanah timur dengan alasan kesehatan. Keris itu tetap hilang, dan tidak ada lagi yang berani menanyakannya.",
         "Kau diberi jabatan kecil di bangsal pusaka, dengan gaji yang cukup dan nama yang tidak dipercaya siapa pun. Orang-orang menyebutmu sebagai juru kunci yang membuka pintu bagi Patih.",
         "Di buku catatan bangsal, satu baris ditambahkan dengan tinta baru: malam kudeta dimulai dari tuduhan tanpa bukti. Kau menutup buku itu, dan tidak pernah membukanya lagi."
-      ]
-    },
-
-    /* ---------------- CERITA SELA ---------------- */
-
-    sela_masjid: {
-      chapter: "Sela · Serambi Masjid Agung",
-      title: "Bisik-Bisik di Serambi",
-      text: [
-        "Langkahmu membawamu ke serambi Masjid Agung Karta yang beratap tumpang. Bau tikar mendong yang basah oleh embun subuh bercampur dengan asap kemenyan dari pedupaan di sudut ruang. Beberapa ulama dan abdi dalem sepuh duduk bersila dalam lingkaran kecil, suara mereka merendah setiap kali angin malam menggoyangkan pelita minyak.",
-        "Seorang kyai tua berjubah putih menoleh ketika kau mendekat. Ia mengenalimu sebagai juru kunci muda dari Bangsal Pusaka. Tanpa perlu kau ceritakan, ia berbisik bahwa sejak dua pekan terakhir banyak perahu dagang dari Semarang dan Jepara berlabuh diam-diam di muara Sungai Opak, membawa barang berharga yang tidak dicatat oleh syahbandar.",
-        "Di serambi yang tenang itu, kau menyadari bahwa kehilangan Kanjeng Kyai Joko Piturun bukan sekadar pencurian biasa, melainkan bagian dari perebutan pengaruh di dalam tembok Karta sendiri. Namun fajar hampir menyingsing, dan setiap keputusan di luar bangsal akan menentukan nasibmu sebelum matahari naik."
-      ],
-      choices: [
-        {
-          label: "Tinggalkan urusan politik kraton dan mengabdi sebagai penjaga masjid",
-          to: "e_ulama"
-        },
-        {
-          label: "Catat semua kesaksian malam ini ke dalam lontar rahasia",
-          to: "e_babad"
-        },
-        {
-          label: "Kembali ke halaman bangsal dengan pikiran lebih jernih",
-          to: "m4",
-          wibawa: 1
-        }
-      ]
-    },
-
-    sela_pasar: {
-      chapter: "Sela · Pasar Karta",
-      title: "Kabar dari Kotagede",
-      text: [
-        "Pasar Karta mulai hidup sebelum matahari terbit. Obor-obor damar menerangi lapak para pedagang beras dari Pajang, penjual kain batik dari Kotagede, serta kuli panggul yang baru tiba dari pelabuhan utara. Di tengah hiruk-pikuk tawar-menawar, telingamu menangkap percakapan tentang seorang empu keris tua yang masih menyalakan api prapennya sepanjang malam.",
-        "Seorang pedagang tembakau yang sering mengirim barang ke kraton berbisik bahwa Empu Supa di pinggir selatan pasar pernah diminta memeriksa bilah keris berpamor langka—pamor yang hanya dimiliki pusaka utama Mataram. Namun sang empu menolak membicarakan siapa yang membawanya, hanya berpesan agar orang-orang kraton lebih berhati-hati.",
-        "Kau berdiri di persimpangan jalan tanah yang becek oleh hujan semalam. Kau bisa langsung menemui sang empu untuk memastikan ciri-ciri bilah Kanjeng Kyai Joko Piturun, atau kembali ke halaman bangsal sebelum namamu dicari oleh para penjaga."
-      ],
-      choices: [
-        {
-          label: "Datangi prapen Empu Supa di pinggir selatan pasar",
-          to: "sela_empu"
-        },
-        {
-          label: "Kembali ke halaman bangsal",
-          to: "m4"
-        }
-      ]
-    },
-
-    sela_empu: {
-      chapter: "Sela · Prapen Empu",
-      title: "Api di Prapen Empu Supa",
-      text: [
-        "Bara arang kayu jati masih menyala merah di tungku prapen ketika kau tiba. Empu Supa, dengan rambut memutih dan tangan penuh bekas luka bakar, sedang mengasah sebilah tombak kecil. Begitu melihat seragam abdi dalem yang kau kenakan, ia meletakkan batu asahnya dan mempersilakanmu duduk di bangku kayu rendah.",
-        "Dengan suara pelan, sang empu menjelaskan bahwa Kanjeng Kyai Joko Piturun memiliki luk sembilan dengan pamor beras wutah yang tidak bisa ditiru oleh pandai besi biasa. Ia mengaku sempat melihat kain pembungkus beludru biru yang sama dibawa oleh seorang kurir berkuda menuju arah sungai, bukan ke lereng gunung.",
-        "Sang empu menawarkan bantuan: ia mengenal jalur-jalur kecil di tepi Sungai Opak yang biasa dipakai para penyelundup menuju pantai utara. Namun mengikuti jalur itu berarti kau meninggalkan paseban dan menyerahkan nasibmu pada jalan di luar perintah resmi kraton."
-      ],
-      choices: [
-        {
-          label: "Ikuti petunjuk Empu Supa menyusuri jalur penyelundup ke Jepara",
-          to: "e_empu"
-        },
-        {
-          label: "Simpan keterangan empu dan tuliskan sebagai catatan rahasia",
-          to: "e_babad"
-        },
-        {
-          label: "Berterima kasih dan kembali ke halaman bangsal",
-          to: "m4",
-          wibawa: 1
-        }
-      ]
-    },
-
-    sela_benteng: {
-      chapter: "Sela · Gerbang Selatan",
-      title: "Derap Kuda di Gerbang Selatan",
-      text: [
-        "Di dekat kandang kuda Gerbang Selatan, belasan prajurit berkuda Mataram sedang memeriksa pelana dan tombak panjang mereka. Cahaya obor memantul di baju zirah kulit kerbau yang mereka kenakan. Seorang perwira muda berdiri di dekat gerbang kayu jati, membaca gulungan perintah yang baru saja diberi cap lilin merah.",
-        "Dari percakapan singkat para prajurit, kau mendengar bahwa mereka diperintahkan mengawal sebuah peti tertutup menuju tepi Sungai Opak sebelum fajar benar-benar terang. Tidak ada yang berani bertanya apa isi peti itu, tetapi ukuran dan penjagaannya membuat dadamu berdegup kencang.",
-        "Jika kau bertindak sekarang, kau bisa mencoba mengambil alih komando dengan wibawa yang kau kumpulkan, atau menyelinap keluar gerbang mengikuti rombongan kurir menuju arah Kotagede sebelum semuanya terlambat."
-      ],
-      choices: [
-        {
-          label: "Kumpulkan prajurit setia untuk menyergap perahu di Sungai Opak",
-          to: "e_opak",
-          minWibawa: 2
-        },
-        {
-          label: "Menyelinap keluar gerbang dan melarikan diri ke arah Kotagede",
-          to: "e_kurir"
-        },
-        {
-          label: "Kembali ke halaman bangsal",
-          to: "m4"
-        }
-      ]
-    },
-
-    /* ---------------- 5 AKHIRAN BARU ---------------- */
-
-    e_ulama: {
-      chapter: "Akhir",
-      title: "Penjaga Serambi Masjid",
-      ending: { kind: "baik" },
-      endingHint: "Singgah ke serambi Masjid Agung Karta dan pilih jalan pengabdian.",
-      text: [
-        "Kau meletakkan kunci cadangan Bangsal Pusaka di atas tikar, tepat di hadapan kyai tua yang menatapmu dengan tenang. Malam ini kau memilih keluar dari pusaran intrik kekuasaan yang tidak pernah memberi kepastian, dan menyerahkan sisa pencarian kepada mereka yang lebih berkuasa di paseban.",
-        "Berita tentang hilangnya Kanjeng Kyai Joko Piturun memang mengguncang Karta selama beberapa pekan, tetapi serambi masjid tetap menjadi tempat yang teduh bagi rakyat kecil. Kau belajar menyalakan pelita sebelum subuh, merawat kitab-kitab tua, dan mendengar keluh kesah para petani yang datang dari luar benteng.",
-        "Bertahun-tahun kemudian, ketika pusat kerajaan mulai bersiap dipindahkan ke Plered, orang-orang masih mengenalimu sebagai penjaga serambi yang jujur. Pusaka sejati bagimu bukan lagi sebilah keris di dalam peti jati, melainkan ketenangan hati yang tidak bisa dibeli dengan gelar bangsawan."
-      ]
-    },
-
-    e_empu: {
-      chapter: "Akhir",
-      title: "Sumpah di Prapen Empu",
-      ending: { kind: "baik" },
-      endingHint: "Temui Empu Supa di Pasar Karta dan ikuti jalur penyelundup ke pesisir.",
-      text: [
-        "Bersama dua murid Empu Supa, kau menyusuri jalan setapak di tepi Sungai Opak hingga mencapai muara sebelum matahari terbenam. Di balik rimbunnya pohon bakau, sebuah perahu dagang kecil bersiap berlayar menuju Jepara dengan peti kayu bersegel kraton di bagian haluan.",
-        "Dengan bantuan para nelayan yang masih setia pada Mataram, peti itu berhasil direbut tanpa pertumpahan darah besar. Ketika kain beludru biru dibuka di bawah cahaya obor, pamor beras wutah Kanjeng Kyai Joko Piturun berkilau utuh, belum tersentuh tangan asing.",
-        "Keris itu dikembalikan ke Karta melalui jalur rahasia yang hanya diketahui Empu Supa dan para penjaga tua. Namamu tidak pernah diumumkan di paseban agung, tetapi setiap kali prapen dinyalakan di selatan pasar, kisah tentang juru kunci muda yang menyelamatkan pusaka di muara tetap diceritakan dari mulut ke mulut."
-      ]
-    },
-
-    e_opak: {
-      chapter: "Akhir",
-      title: "Sergapan di Sungai Opak",
-      ending: { kind: "baik" },
-      endingHint: "Datangi Gerbang Selatan dengan Wibawa minimal 2 dan pimpin sergapan.",
-      text: [
-        "Dengan suara tegas dan wibawa yang telah kau bangun sejak malam tadi, kau memerintahkan lima prajurit berkuda untuk memotong jalan menuju dermaga kecil di Sungai Opak. Para prajurit yang mengenal ketegasanmu tidak ragu mengikuti perintah, meninggalkan perwira pengawal yang kebingungan di gerbang.",
-        "Saat fajar menyingsing di atas permukaan air yang kecokelatan, sergapan berlangsung cepat. Peti berisi Kanjeng Kyai Joko Piturun berhasil diamankan sebelum sempat dipindahkan ke perahu layar menuju pantai utara. Para pengawal yang terlibat langsung menyerah tanpa perlawanan berarti.",
-        "Pagi itu kau kembali ke Karta bersama iring-iringan prajurit berkuda. Sultan menerima pusaka itu di pendopo utama, dan sejak hari itu para penjaga gerbang selalu membungkuk hormat setiap kali kau melintas menuju Bangsal Pusaka."
-      ]
-    },
-
-    e_kurir: {
-      chapter: "Akhir",
-      title: "Pelarian ke Kotagede",
-      ending: { kind: "buruk" },
-      endingHint: "Dari Gerbang Selatan, pilih menyelinap keluar menuju Kotagede.",
-      text: [
-        "Rasa takut mengalahkan kewajibanmu sebagai juru kunci. Di balik bayang-bayang gerobak logistik, kau menyelinap keluar dari Gerbang Selatan dan berjalan cepat ke arah utara menuju Kotagede, meninggalkan Bangsal Pusaka yang masih menyisakan misteri.",
-        "Di kota lama itu, kau menyewa bilik kecil di dekat pasar dan bekerja sebagai buruh angkut agar tidak menarik perhatian prajurit Mataram. Namun setiap kali mendengar derap kaki kuda di jalan batu, jantungmu berdetak keras, membayangkan namamu sudah ditulis sebagai abdi dalem yang melarikan diri.",
-        "Kabar dari Karta datang sepotong-sepotong: keris pusaka tidak pernah kembali tepat waktu, dan beberapa penjaga bangsal dijatuhi hukuman berat. Kau selamat dari hukuman, tetapi selamanya hidup sebagai orang asing di tanah kelahiranmu sendiri."
-      ]
-    },
-
-    e_babad: {
-      chapter: "Akhir",
-      title: "Babad yang Tidak Tertulis",
-      ending: { kind: "campuran" },
-      endingHint: "Kumpulkan kesaksian di Masjid Agung atau Prapen Empu, lalu tuliskan dalam lontar rahasia.",
-      text: [
-        "Kau menyadari bahwa kebenaran di dalam tembok kraton sering kali lebih rapuh daripada sebilah keris. Alih-alih mempertaruhkan nyawa di paseban, kau menghabiskan sisa malam dengan menyalin seluruh kesaksian, nama-nama yang terlibat, dan jalur perdagangan rahasia ke atas lembaran lontar.",
-        "Lontar itu kau gulung rapat, kau bungkus dengan kain mori, lalu kau simpan di balik celah batu bata sebuah sumur tua di pinggiran Karta. Setelah memastikan tidak ada yang melihatmu, kau meninggalkan ibu kota sebelum bedug subuh berakhir.",
-        "Sejarah resmi Mataram mungkin hanya mencatat pergantian kekuasaan dan kepindahan kraton ke Plered tanpa pernah menyebut namamu. Namun di balik dinding batu itu, kebenaran tentang malam hilangnya Kanjeng Kyai Joko Piturun tetap menunggu untuk ditemukan oleh generasi berikutnya."
       ]
     }
   }
